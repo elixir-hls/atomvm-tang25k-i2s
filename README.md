@@ -36,15 +36,25 @@ always ready.
 
 ## Pins
 
-Default: PMOD J5 of the Sipeed Tang Primer 25K Dock:
+Default: one row of PMOD J5 of the Sipeed Tang Primer 25K Dock:
 
 | Signal | Pin | Dock |
 |---|---|---|
-| `lrclk` | j5:2 | J5-7 (K11) |
-| `bclk` | j5:6 | J5-8 (L11) |
-| `dout` | j5:7 | J5-6 (K5) |
+| `lrclk` | j5:1 | J5-9 (E11) |
+| `bclk` | j5:2 | J5-7 (K11) |
+| `dout` | j5:3 | J5-5 (L5) |
 
-Other pins: `use EHLS, blocks: [{EHLS.I2S, pins: [dout: "j5:7", ...]}]`.
+Other pins: `use EHLS, blocks: [{EHLS.I2S, pins: [dout: "j5:7", ...]}]`, or from the config
+(`config :elixir_hls, block_options: [{EHLS.I2S, pins: [...]}]`).
+
+With a USB3300 on J4 / J5 (atomvm-tang25k-usb-host's default PHY) that row is taken by its DATA1
+and RESET; the application names the pins it wires, e.g. the other row's free ones:
+
+```elixir
+use EHLS, blocks: [EHLS.USBHost, {EHLS.I2S, pins: [lrclk: "j5:2", bclk: "j5:6", dout: "j5:7"]}]
+```
+
+(J5-7 K11, J5-8 L11, J5-6 K5.) Pins used twice stop the build (Gowin PR2030).
 
 ## Example
 
