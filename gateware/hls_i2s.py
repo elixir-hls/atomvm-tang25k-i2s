@@ -7,9 +7,11 @@ output (an input, i2s_in, would share its BCLK / LRCLK):
            wait: ready while the FIFO is below its high mark). For I2S amplifiers
            such as the MAX98357A (left channel first, 32 BCLK per channel).
 
-Default pins: PMOD J5 of the Sipeed Tang Primer 25K Dock, as in usb-rtl-sdr-tv; an
+Default pins: one row of PMOD J5 of the Sipeed Tang Primer 25K Dock (J5-5 / 7 / 9); an
 application moves them with use EHLS, blocks: [{EHLS.I2S, pins: [dout: "j5:7", ...]}]
-(configure).
+(configure). With a USB3300 on J4 / J5 that row is taken (its DATA1 and RESET): such an
+application names the pins it wires, e.g. pins: [lrclk: "j5:2", bclk: "j5:6", dout: "j5:7"]
+(J5-7 / 8 / 6); pins used twice stop the build (Gowin PR2030).
 """
 import os
 
@@ -30,9 +32,9 @@ WAIT = False
 
 # signal -> LiteX connector pin
 PINS = {
-    "lrclk": "j5:2",       # J5-7 K11
-    "bclk":  "j5:6",       # J5-8 L11
-    "dout":  "j5:7",       # J5-6 K5
+    "lrclk": "j5:1",       # J5-9 E11
+    "bclk":  "j5:2",       # J5-7 K11
+    "dout":  "j5:3",       # J5-5 L5
 }
 
 
