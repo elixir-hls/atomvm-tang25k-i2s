@@ -1,13 +1,13 @@
-# atomvm-tang25k-i2s
+# ehls_i2s
 
-I2S audio for [atomvm-tang25k-hls](https://github.com/elixir-hls/atomvm-tang25k-hls) (with [elixir-hls](https://github.com/elixir-hls/elixir-hls)):
+I2S audio for [ehls_tang25k_riscv](https://github.com/elixir-hls/ehls_tang25k_riscv) (with [elixir-hls](https://github.com/elixir-hls/elixir-hls)):
 the package covers I2S as a whole, its blocks one direction each. Supported: output, a
 pipeline sink for I2S amplifiers such as the MAX98357A.
 
 In the application's mix.exs, beside its target:
 
 ```elixir
-{:atomvm_tang25k_i2s, "~> 0.1"}
+{:ehls_i2s, "~> 0.1"}
 ```
 
 | Block | Direction | |
@@ -47,7 +47,7 @@ Default: one row of PMOD J5 of the Sipeed Tang Primer 25K Dock:
 Other pins: `use EHLS, blocks: [{EHLS.I2S, pins: [dout: "j5:7", ...]}]`, or from the config
 (`config :elixir_hls, block_options: [{EHLS.I2S, pins: [...]}]`).
 
-With a USB3300 on J4 / J5 (atomvm-tang25k-usb-host's default PHY) that row is taken by its DATA1
+With a USB3300 on J4 / J5 (ehls_usb_host's default PHY) that row is taken by its DATA1
 and RESET; the application names the pins it wires, e.g. the other row's free ones:
 
 ```elixir
@@ -63,7 +63,7 @@ state), `ticks(48_000) |> tone_wave() |> i2s_out()`.
 
 ```sh
 cd examples
-H=../../atomvm-tang25k-hls/scripts
+H=../../ehls_tang25k_riscv/scripts
 $H/build_kernel.sh lib/tone_demo.ex && $H/build_soc.sh && $H/build_atomvm.sh && $H/flash.sh vm lib
 $H/build_ex.sh tone_demo ToneDemo && $H/run.sh tone_demo
 ```

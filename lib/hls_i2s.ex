@@ -1,6 +1,6 @@
 defmodule EHLS.I2S do
   @moduledoc """
-  I2S for elixir-hls / atomvm-tang25k-hls (`EHLS.Blocks`; FPGA side: gateware/hls_i2s.py).
+  I2S for elixir-hls / ehls_tang25k_riscv (`EHLS.Blocks`; FPGA side: gateware/hls_i2s.py).
   Supported: output (`i2s_out`); an input (`i2s_in`, a source) belongs here too, sharing the
   output's BCLK / LRCLK:
 

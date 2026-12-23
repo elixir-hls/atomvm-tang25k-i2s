@@ -1,5 +1,5 @@
 """
-I2S for elixir-hls / atomvm-tang25k-hls (EHLS.I2S on the Elixir side, EHLS.Blocks); supported:
+I2S for elixir-hls / ehls_tang25k_riscv (EHLS.I2S on the Elixir side, EHLS.Blocks); supported:
 output (an input, i2s_in, would share its BCLK / LRCLK):
 
   i2s_out  sink: stereo frames {R[31:16], L[15:0]} (signed 16 bit), I2S at 48 kHz
