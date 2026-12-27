@@ -58,8 +58,8 @@ use EHLS, blocks: [EHLS.USBHost, {EHLS.I2S, pins: [lrclk: "j5:2", bclk: "j5:6", 
 
 ## Example
 
-`examples/tone_demo.ex`: a 440 Hz triangle from a defhls oscillator (its phase the kernel's
-state), `ticks(48_000) |> tone_wave() |> i2s_out()`.
+`examples/tone_demo.ex`: a 440 Hz triangle from an oscillator in Elixir (its phase the
+state), `ticks(48_000) |> transform(0, &tone_wave/2) |> i2s_out()`.
 
 ```sh
 cd examples
