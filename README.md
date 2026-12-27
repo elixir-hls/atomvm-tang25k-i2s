@@ -7,7 +7,7 @@ pipeline sink for I2S amplifiers such as the MAX98357A.
 In the application's mix.exs, beside its target:
 
 ```elixir
-{:ehls_i2s, "~> 0.1"}
+{:ehls_i2s, "~> 0.2"}
 ```
 
 | Block | Direction | |

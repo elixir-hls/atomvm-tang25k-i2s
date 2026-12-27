@@ -4,7 +4,7 @@ defmodule EHLSI2S.MixProject do
   def project do
     [
       app: :ehls_i2s,
-      version: "0.2.0-dev",
+      version: "0.2.0",
       elixir: "~> 1.18",
       elixirc_paths: ["lib"],
       deps: deps(),
@@ -12,7 +12,7 @@ defmodule EHLSI2S.MixProject do
       package: [
         licenses: ["Apache-2.0"],
         links: %{"GitHub" => "https://github.com/elixir-hls/ehls_i2s"},
-        files: ~w(gateware lib mix.exs README.md LICENSE),
+        files: ~w(gateware lib mix.exs README.md CHANGELOG.md LICENSE),
         exclude_patterns: [~r/__pycache__/, ~r/\.pyc$/]
       ]
     ]
