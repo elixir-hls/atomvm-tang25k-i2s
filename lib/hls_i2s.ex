@@ -15,16 +15,10 @@ defmodule EHLS.I2S do
       played, as batches from a stage on the CPU before it, which would be lost beyond the FIFO
       otherwise, and whose next batch may start late.
   """
-  @behaviour EHLS.Blocks
-
-  @impl true
-  def soc, do: :litex
+  use EHLS.Blocks
 
   @impl true
   def blocks, do: %{i2s_out: {:sink, 0}}
-
-  @impl true
-  def peripherals, do: []
 
   @impl true
   def gateware, do: "hls_i2s"
