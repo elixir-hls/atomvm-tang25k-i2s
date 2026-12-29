@@ -24,7 +24,7 @@ common to both.
 use EHLS, blocks: [EHLS.I2S]
 
 definstance tone do
-  ticks(48_000) |> tone_wave() |> i2s_out()
+  ticks(48_000) |> transform(0, &tone_wave/2) |> i2s_out()
 end
 ```
 
