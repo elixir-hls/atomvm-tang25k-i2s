@@ -10,6 +10,10 @@ In the application's mix.exs, beside its target:
 {:atomvm_tang25k_i2s, "~> 0.1"}
 ```
 
+## Migration to ehls_blocks
+
+This package is now included in [ehls_blocks](https://github.com/elixir-hls/ehls_blocks), which also provides the ILI9486 display package. For Elixir HLS 0.4, replace the dependency above with `{:ehls_blocks, "~> 0.2.0"}`. The I2S module and `i2s_out()` API stay the same.
+
 | Block | Direction | |
 |---|---|---|
 | `i2s_out()` | sink: FPGA -> amplifier / DAC | supported |
